@@ -1,71 +1,44 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Sparkles } from 'lucide-react'
+import { Card } from '@/components/ui/card'
+import { Sparkles, User, UserCog } from 'lucide-react'
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate()
-  const [role, setRole] = useState('client')
-
-  const handleLogin = () => {
-    onLogin(role)
-    navigate('/home')
-  }
+  const [selectedRole, setSelectedRole] = useState('client')
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-xl">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center">
-            <Sparkles className="w-8 h-8 text-white" />
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <Card className="w-full max-w-md shadow-xl-custom p-8 border-2">
+        <div className="text-center space-y-6">
+          <div className="w-20 h-20 bg-gradient-to-br from-primary to-accent rounded-3xl flex items-center justify-center mx-auto pulse-orange">
+            <Sparkles className="w-10 h-10 text-white" />
           </div>
-          <CardTitle className="text-3xl font-bold">AI Upgrade</CardTitle>
-          <CardDescription className="text-base">
-            1-on-1 Program for AI Transformation
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
+          <div>
+            <h1 className="text-4xl font-bold text-gradient mb-2">AI Upgrade</h1>
+            <p className="text-muted-foreground">The Unlearning School</p>
+          </div>
+          
           <div className="space-y-3">
-            <label className="text-sm font-medium">Select Role</label>
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                variant={role === 'client' ? 'default' : 'outline'}
-                onClick={() => setRole('client')}
-                className="h-auto py-4"
-              >
-                <div className="text-center">
-                  <div className="font-semibold">Client</div>
-                  <div className="text-xs opacity-80">Program participant</div>
-                </div>
-              </Button>
-              <Button
-                variant={role === 'consultant' ? 'default' : 'outline'}
-                onClick={() => setRole('consultant')}
-                className="h-auto py-4"
-              >
-                <div className="text-center">
-                  <div className="font-semibold">Consultant</div>
-                  <div className="text-xs opacity-80">Program admin</div>
-                </div>
-              </Button>
-            </div>
+            <Button
+              onClick={() => { setSelectedRole('client'); onLogin('client'); navigate('/home'); }}
+              className="w-full h-14 btn-3d bg-primary hover:bg-primary-dark"
+            >
+              <User className="w-5 h-5 mr-2" />
+              Enter as Client
+            </Button>
+            <Button
+              onClick={() => { setSelectedRole('consultant'); onLogin('consultant'); navigate('/home'); }}
+              variant="outline"
+              className="w-full h-14 border-2"
+            >
+              <UserCog className="w-5 h-5 mr-2" />
+              Enter as Consultant
+            </Button>
           </div>
-          
-          <Button 
-            onClick={handleLogin}
-            className="w-full h-12 text-base font-semibold"
-            size="lg"
-          >
-            Enter Program
-          </Button>
-          
-          <p className="text-xs text-center text-muted-foreground">
-            This is a demo application. Click to enter.
-          </p>
-        </CardContent>
+        </div>
       </Card>
     </div>
   )
 }
-

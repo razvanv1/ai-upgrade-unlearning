@@ -19,6 +19,8 @@ import Dashboard from './screens/Dashboard'
 import ExportReport from './screens/ExportReport'
 import Help from './screens/Help'
 import EssentialTools from './screens/EssentialTools'
+import AIChatbot from './components/AIChatbot'
+import LandingPage from './screens/LandingPage'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -76,6 +78,7 @@ function App() {
 
   return (
     <Router>
+      <AIChatbot />
       <Routes>
         <Route 
           path="/login" 
@@ -268,7 +271,7 @@ function App() {
         
         <Route 
           path="/" 
-          element={<Navigate to={isAuthenticated ? "/home" : "/login"} />} 
+          element={<LandingPage />} 
         />
       </Routes>
     </Router>
